@@ -133,13 +133,13 @@
     <div class="demo" id="telecharger">
       <h3>Essayez avant d'acheter</h3>
       <p style="margin:0 0 14px;color:var(--muted)">La version d'essai fonctionne sans licence, avec des limites pour vous laisser découvrir l'application :</p>
-      <a class="btn" href="https://github.com/nabgre/kobalt-sycebnl-releases/releases/latest">Télécharger pour Windows</a>
+      <a class="btn" id="btnDownload" href="https://github.com/nabgre/kobalt-sycebnl-releases/releases/latest">Télécharger pour Windows</a><div class="note" id="dlInfo" style="margin:8px 0 0"></div>
       <ul>
         <li>30 lignes du grand livre tirées au hasard à chaque import</li>
         <li>Pas de validation, pas d'export Excel ni PDF</li>
         <li>Rythme mensuel et référentiel simplifié</li>
       </ul>
-      <p class="note">Sur la page de téléchargement, choisissez le fichier « Kobalt-SYCEBNL-Setup ». Windows peut afficher un avertissement car l'installateur n'est pas encore signé numériquement : cliquez sur « Informations complémentaires » puis « Exécuter quand même ».</p>
+      <p class="note">Windows peut afficher un avertissement car l'installateur n'est pas encore signé numériquement : cliquez sur « Informations complémentaires » puis « Exécuter quand même ».</p>
     </div>
   </div>
 </div></section>
@@ -169,8 +169,22 @@
 </div></footer>
 <script>
   // Prix : modifiez ici le montant (affiché dans la section Tarif et dans le message de demande)
-  var PRIX = '550 000', DEVISE = 'FCFA';
+  var PRIX = '250 000', DEVISE = 'FCFA';
   document.getElementById('prixMontant').innerHTML = PRIX + ' <small>' + DEVISE + ' par an et par structure</small>';
   document.getElementById('btnDevis').href = 'mailto:sake.ent@outlook.com?subject=' + encodeURIComponent('Demande de licence Kobalt SYCEBNL') + '&body=' + encodeURIComponent("Bonjour,\n\nJe souhaite obtenir une licence annuelle de Kobalt SYCEBNL.\n\nStructure :\nPays :\nCode de l'ordinateur (visible dans l'application, Paramètres > Licence) :\n\nMerci.");
+  // Téléchargement direct : on récupère l'installateur de la dernière version publiée
+  (function () {
+    var a = document.getElementById('btnDownload'), info = document.getElementById('dlInfo');
+    fetch('https://api.github.com/repos/nabgre/kobalt-sycebnl-releases/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
+      .then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); })
+      .then(function (rel) {
+        var f = (rel.assets || []).filter(function (x) { return /\.exe$/i.test(x.name); })[0];
+        if (!f) return;
+        a.href = f.browser_download_url;
+        var v = String(rel.tag_name || '').replace(/^v/, ''), mo = Math.round(f.size / 1048576);
+        info.textContent = 'Version ' + v + ' - ' + mo + ' Mo - Windows 10 ou 11';
+      })
+      .catch(function () { /* en cas d'échec, le lien vers la page des versions reste actif */ });
+  })();
 </script>
 </body></html>
