@@ -115,20 +115,21 @@
 </div></section>
 
 <section class="alt" id="tarif"><div class="wrap">
-  <h2>Un tarif simple</h2>
-  <p class="sub">Une licence annuelle par structure, liée à un ordinateur.</p>
+  <h2>Une licence adaptée à votre structure</h2>
+  <p class="sub">Une licence annuelle par structure, liée à un ordinateur. Le tarif dépend de votre structure : demandez un devis, nous vous répondons rapidement.</p>
   <div class="price-grid">
     <div class="price">
       <div style="font-weight:700;color:var(--brand)">Licence annuelle</div>
-      <div class="amount" id="prixMontant">250 000 <small>FCFA par an et par structure</small></div>
+      <div class="amount" style="font-size:34px">Sur devis <small>par an et par structure</small></div>
       <ul>
         <li>Toutes les fonctions : import, mapping, états, dossier annuel, exports</li>
         <li>Mises à jour automatiques pendant la durée de la licence</li>
         <li>Assistance par courriel</li>
+        <li>Devis ou facture proforma sous 48 heures</li>
         <li>Vos données restent sur votre ordinateur</li>
         <li>Renouvellement sans perte de données</li>
       </ul>
-      <a class="btn" id="btnDevis" href="#contact">Demander ma licence</a>
+      <a class="btn" id="btnDevis" href="#contact">Demander un devis</a>
     </div>
     <div class="demo" id="telecharger">
       <h3>Essayez avant d'acheter</h3>
@@ -139,7 +140,7 @@
         <li>Pas de validation, pas d'export Excel ni PDF</li>
         <li>Rythme mensuel et référentiel simplifié</li>
       </ul>
-      <p class="note">Windows peut afficher un avertissement : cliquez sur « Informations complémentaires » puis « Exécuter quand même ».</p>
+      <p class="note">Windows peut afficher un avertissement car l'installateur n'est pas encore signé numériquement : cliquez sur « Informations complémentaires » puis « Exécuter quand même ».</p>
     </div>
   </div>
 </div></section>
@@ -151,8 +152,9 @@
   <details><summary>Mes données sont-elles envoyées sur Internet ?</summary><p>Non. Le grand livre et les états restent sur votre ordinateur. Une connexion sert uniquement à rechercher les mises à jour de l'application.</p></details>
   <details><summary>Que veut dire « une licence par structure et par ordinateur » ?</summary><p>Une installation est réservée à une seule structure, et la licence est liée à l'ordinateur sur lequel elle est activée. Pour changer d'ordinateur, contactez-nous : nous émettons une nouvelle licence.</p></details>
   <details><summary>Que se passe-t-il quand la licence expire ?</summary><p>Vos données ne sont pas perdues et vous pouvez les sauvegarder. L'application repasse en mode démonstration et les mises à jour sont suspendues jusqu'au renouvellement.</p></details>
-  <details><summary>Comment obtenir ma licence ?</summary><p>Dans l'application, ouvrez Paramètres puis Licence et cliquez sur « Demander ma licence par e-mail » : le message contient déjà le nom de votre structure et le code de votre ordinateur. Nous vous renvoyons la clé après règlement.</p></details>
-  <details><summary>Comment payer ?</summary><p>Par virement ou Mobile Money (Orange Money, Moov Money). Nous vous indiquons les modalités à la réception de votre demande.</p></details>
+  <details><summary>Comment obtenir ma licence ?</summary><p>Dans l'application, ouvrez Paramètres puis Licence et cliquez sur « Demander ma licence par e-mail » : le message contient déjà le nom de votre structure et le code de votre ordinateur. Nous vous envoyons un devis ; la clé de licence vous est remise après règlement.</p></details>
+  <details><summary>Combien coûte la licence ?</summary><p>Le tarif est annuel et dépend de votre structure. Écrivez-nous via le bouton « Demander un devis » : vous recevez un devis ou une facture proforma sous 48 heures.</p></details>
+  <details><summary>Comment payer ?</summary><p>Par virement ou Mobile Money (Orange Money, Moov Money). Les modalités figurent sur le devis.</p></details>
   <details><summary>Y a-t-il une version pour Mac ?</summary><p>Pas pour le moment : l'application est disponible pour Windows.</p></details>
 </div></section>
 
@@ -168,10 +170,7 @@
   <div>Kobalt SYCEBNL est développé par <b>SAKELYA</b>. Contact : <a href="mailto:sake.ent@outlook.com">sake.ent@outlook.com</a></div>
 </div></footer>
 <script>
-  // Prix : modifiez ici le montant (affiché dans la section Tarif et dans le message de demande)
-  var PRIX = '550 000', DEVISE = 'FCFA';
-  document.getElementById('prixMontant').innerHTML = PRIX + ' <small>' + DEVISE + ' par an et par structure</small>';
-  document.getElementById('btnDevis').href = 'mailto:sake.ent@outlook.com?subject=' + encodeURIComponent('Demande de licence Kobalt SYCEBNL') + '&body=' + encodeURIComponent("Bonjour,\n\nJe souhaite obtenir une licence annuelle de Kobalt SYCEBNL.\n\nStructure :\nPays :\nCode de l'ordinateur (visible dans l'application, Paramètres > Licence) :\n\nMerci.");
+  document.getElementById('btnDevis').href = 'mailto:sake.ent@outlook.com?subject=' + encodeURIComponent('Demande de devis Kobalt SYCEBNL') + '&body=' + encodeURIComponent("Bonjour,\n\nJe souhaite recevoir un devis pour une licence annuelle de Kobalt SYCEBNL.\n\nNom de la structure :\nPays :\nNombre d'ordinateurs concernés :\nRythme de clôture (mensuel, trimestriel, annuel) :\nLogiciel comptable utilisé :\nTéléphone (facultatif) :\n\nMerci.");
   // Téléchargement direct : on récupère l'installateur de la dernière version publiée
   (function () {
     var a = document.getElementById('btnDownload'), info = document.getElementById('dlInfo');
